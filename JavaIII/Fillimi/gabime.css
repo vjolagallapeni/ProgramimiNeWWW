@@ -1,0 +1,20 @@
+/*
+  Diagnoza:
+  1) Konflikt specifike: #poster (id) fitonte mbi .poster (klasë), pra
+     teksti ishte i bardhë mbi sfond të bardhë. Rregulla me id ka specifikë
+     më të lartë, pavarësisht renditjes.
+  2) Overflow: width: 700px + padding: 80px nuk futej në ekran 360px.
+
+  Riparimi (pa !important): një rregull i vetëm me klasë, pa id,
+  dhe gjerësi fleksibël me max-width.
+*/
+.poster {
+  color: var(--ink);
+  background: var(--surface);
+  width: 100%;
+  max-width: 700px;
+  margin-inline: auto;
+  padding: clamp(1rem, 5vw, 5rem);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
